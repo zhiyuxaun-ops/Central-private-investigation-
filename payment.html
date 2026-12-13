@@ -34,6 +34,9 @@ header{position:sticky;top:0;z-index:5;background:#050914d9;backdrop-filter:blur
 <div class="field full"><label for="service">Service category</label><select id="service" required><option value="">Select a category</option><option>Financial investigation</option><option>Fraud and scam enquiry</option><option>Background and identity verification</option><option>Missing-person enquiry</option><option>Relationship enquiry</option><option>Business and corporate due diligence</option><option>Sports integrity / boxing-related enquiry</option><option>Other lawful enquiry</option></select></div>
 <div class="field"><label for="customerName">Your name</label><input id="customerName" autocomplete="name" placeholder="Full name"></div>
 <div class="field"><label for="customerEmail">Email address</label><input id="customerEmail" type="email" autocomplete="email" placeholder="you@example.com"></div>
+<div class="field"><label for="customerCountry">Country</label><input id="customerCountry" autocomplete="country-name" placeholder="Country of residence"></div>
+<div class="field"><label for="customerChannel">Preferred contact method</label><select id="customerChannel"><option>Email</option><option>Phone</option><option>Zangi</option><option>WhatsApp</option></select></div>
+<div class="field full"><label for="customerSummary">Brief enquiry summary (optional)</label><input id="customerSummary" placeholder="A short, non-sensitive description of your enquiry"></div>
 </div>
 <div class="summary"><div><span class="muted">Selected package</span><br><strong id="selectedPrice">$—</strong></div><div><span class="muted">Payment method</span><br><strong>USDT · BNB Smart Chain</strong></div></div>
 <h2 class="heading">03 / Make your payment</h2><p class="muted">Send the exact agreed amount in USDT using BNB Smart Chain (BEP20) only.</p>
@@ -50,15 +53,21 @@ header{position:sticky;top:0;z-index:5;background:#050914d9;backdrop-filter:blur
 <input type="hidden" name="_captcha" value="true">
 <input type="hidden" name="Selected package (USD)" id="mailPrice">
 <input type="hidden" name="Service category" id="mailService">
+<input type="hidden" name="_replyto" id="mailReplyTo">
+<input type="hidden" name="Country" id="mailCountry">
+<input type="hidden" name="Preferred contact method" id="mailChannel">
+<input type="hidden" name="Brief enquiry summary" id="mailSummary">
+<input type="hidden" name="Order reference" id="mailOrderRef">
 <div class="grid">
 <div class="field"><label for="proofName">Full name</label><input id="proofName" name="Customer name" required></div>
 <div class="field"><label for="proofEmail">Email address</label><input id="proofEmail" name="Customer email" type="email" required></div>
 <div class="field full"><label for="txid">Transaction ID / Tx hash</label><input id="txid" name="Transaction ID" placeholder="Paste transaction hash" required></div>
+<div class="field full"><label for="paidAmount">Amount sent (USDT)</label><input id="paidAmount" name="Amount sent (USDT)" inputmode="decimal" placeholder="Enter amount sent" required></div>
 <div class="field full"><label for="proofFile">Payment screenshot or receipt (PNG, JPG, or PDF; max 8 MB)</label><input id="proofFile" name="attachment" type="file" accept=".png,.jpg,.jpeg,.pdf,image/png,image/jpeg,application/pdf" required></div>
 <div class="field full"><label style="display:flex;gap:9px;align-items:flex-start"><input type="checkbox" required style="width:auto;margin-top:4px"> I confirm that the details I submitted are accurate and understand that uploading proof does not confirm payment or guarantee that an investigation will be accepted.</label></div>
 </div>
 <button class="btn" type="submit">Submit payment proof by email</button>
-<p class="muted" style="font-size:11px;margin:12px 0 0">Your submission will be sent to the CPI email inbox through FormSubmit, a third-party form delivery service. On its first use, the inbox owner may need to confirm FormSubmit's activation email before submissions can be delivered. Do not upload sensitive identity documents at this stage.</p>
+<p class="muted" style="font-size:11px;margin:12px 0 0">Your submission is addressed to the CPI inbox through FormSubmit, a third-party form delivery service. The inbox owner must complete FormSubmit’s one-time activation email before delivery can work. The uploaded receipt and all fields above are included in the submission. Do not upload identity documents or sensitive personal records at this stage.</p>
 <div class="status" id="formStatus" aria-live="polite"></div>
 </form>
 </div>
@@ -70,8 +79,12 @@ header{position:sticky;top:0;z-index:5;background:#050914d9;backdrop-filter:blur
 <script>
 const plans=[...document.querySelectorAll('.plan')],details=document.getElementById('details'),priceLabel=document.getElementById('selectedPrice'),mailPrice=document.getElementById('mailPrice'),mailService=document.getElementById('mailService'),service=document.getElementById('service');
 let selected='';
+const orderRef='CPI-'+Date.now().toString(36).toUpperCase()+'-'+Math.random().toString(36).slice(2,7).toUpperCase();
+document.getElementById('mailOrderRef').value=orderRef;
+const requestedPlan=new URLSearchParams(location.search).get('plan');
+if(requestedPlan){const requested=plans.find(p=>p.dataset.price===requestedPlan);if(requested)requested.click();}
 plans.forEach(btn=>btn.addEventListener('click',()=>{plans.forEach(p=>p.classList.remove('selected'));btn.classList.add('selected');selected=btn.dataset.price;priceLabel.textContent='$'+Number(selected).toLocaleString('en-US',{minimumFractionDigits: selected.includes('.')?2:0,maximumFractionDigits:2});mailPrice.value=priceLabel.textContent;details.classList.remove('hidden');details.scrollIntoView({behavior:'smooth',block:'start'});}));
 document.getElementById('copyWallet').addEventListener('click',async()=>{try{await navigator.clipboard.writeText(document.getElementById('wallet').textContent.trim());document.getElementById('copyWallet').textContent='Address copied';}catch(e){document.getElementById('paymentStatus').textContent='Select and copy the wallet address above.'}});
-document.getElementById('continue').addEventListener('click',()=>{if(!selected){document.getElementById('paymentStatus').textContent='Please select a plan first.';return}if(!service.value){service.focus();document.getElementById('paymentStatus').textContent='Please choose the enquiry category first.';return}mailService.value=service.value;document.getElementById('proofArea').classList.remove('hidden');document.getElementById('proofName').value=document.getElementById('customerName').value;document.getElementById('proofEmail').value=document.getElementById('customerEmail').value;document.getElementById('proofArea').scrollIntoView({behavior:'smooth',block:'start'});});
+document.getElementById('continue').addEventListener('click',()=>{if(!selected){document.getElementById('paymentStatus').textContent='Please select a plan first.';return}if(!service.value){service.focus();document.getElementById('paymentStatus').textContent='Please choose the enquiry category first.';return}if(!document.getElementById('customerName').value.trim()||!document.getElementById('customerEmail').reportValidity()){document.getElementById('paymentStatus').textContent='Please enter your name and a valid email address.';document.getElementById('customerName').focus();return}mailService.value=service.value;document.getElementById('proofArea').classList.remove('hidden');document.getElementById('proofName').value=document.getElementById('customerName').value;document.getElementById('proofEmail').value=document.getElementById('customerEmail').value;document.getElementById('mailReplyTo').value=document.getElementById('customerEmail').value;document.getElementById('mailCountry').value=document.getElementById('customerCountry').value;document.getElementById('mailChannel').value=document.getElementById('customerChannel').value;document.getElementById('mailSummary').value=document.getElementById('customerSummary').value;document.getElementById('proofArea').scrollIntoView({behavior:'smooth',block:'start'});});
 document.getElementById('proofForm').addEventListener('submit',e=>{const f=document.getElementById('proofFile').files[0];if(!f){e.preventDefault();return}if(f.size>8*1024*1024){e.preventDefault();document.getElementById('formStatus').textContent='File is larger than 8 MB. Please choose a smaller file.';return}if(!mailService.value){e.preventDefault();document.getElementById('formStatus').textContent='Please complete the plan and service selection first.';return}document.getElementById('formStatus').textContent='Opening secure submission…';});
 </script></body></html>
