@@ -97,6 +97,6 @@ menuBtn.addEventListener('click',()=>{const open=panel.classList.toggle('open');
 panel.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>{panel.classList.remove('open');menuBtn.setAttribute('aria-expanded','false');menuBtn.textContent='MENU'}));
 const revealObserver=new IntersectionObserver(entries=>entries.forEach(entry=>{if(entry.isIntersecting){entry.target.classList.add('visible');revealObserver.unobserve(entry.target)}}),{threshold:.12});
 document.querySelectorAll('.reveal').forEach(el=>revealObserver.observe(el));
-document.getElementById('caseForm').addEventListener('submit',function(e){e.preventDefault();if(!this.reportValidity())return;const d=new FormData(this);const body=['CPI CASE ENQUIRY','', 'Full name: '+d.get('name'),'Contact: '+d.get('contact'),'Country: '+d.get('country'),'Preferred language: '+d.get('language'),'Preferred channel: '+d.get('channel'),'Category: '+d.get('category'),'Case description: '+d.get('details')].join('\n');document.getElementById('formStatus').textContent='Opening an email draft. Your information has not been transmitted or stored by this website.';window.location.href='mailto:centralprivateinvestigation0@gmail.com?subject='+encodeURIComponent('Confidential CPI enquiry')+'&body='+encodeURIComponent(body)});
+
 </script>
 </body></html>
