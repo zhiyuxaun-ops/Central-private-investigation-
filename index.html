@@ -14,6 +14,21 @@
 @media(max-width:900px){.navlinks{display:none}.menu{display:block}.mobilePanel{position:absolute;top:80px;left:16px;right:16px;padding:18px;display:none;gap:14px;flex-direction:column;background:rgba(7,15,29,.94);border:1px solid var(--line);border-radius:14px;backdrop-filter:blur(20px);pointer-events:auto}.mobilePanel.open{display:flex}.heroGrid,.introGrid,.coverage,.enquiryGrid{grid-template-columns:1fr}.hero{padding-top:140px}.scene{height:450px}.services{grid-template-columns:repeat(2,1fr)}.process{grid-template-columns:repeat(2,1fr)}.section{padding:85px 0}}
 @media(max-width:560px){.wrap{width:calc(100% - 34px)}.nav{width:calc(100% - 20px);min-height:62px;padding:8px 11px}.brand{font-size:9px}.mark{width:39px;height:39px;flex-basis:39px}.mark:after{width:48px}.nav>.button{display:none}.hero{min-height:auto;padding:125px 0 60px}.heroGrid{gap:5px}h1{font-size:clamp(43px,12vw,62px)}.scene{height:360px}.earth{width:68%}.floatcard{font-size:8px;padding:10px}.fc1{right:-2%}.fc2{left:-2%}.section{padding:70px 0}.services,.faq{grid-template-columns:1fr}.service{min-height:205px}.principles{grid-template-columns:1fr 1fr;padding:20px}.process{grid-template-columns:1fr 1fr}.formbox{padding:20px}.formgrid{grid-template-columns:1fr}.field.full{grid-column:auto}.finalCta{padding:25px;align-items:flex-start;flex-direction:column}.scrollhint{display:none}}
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}.reveal{opacity:1;transform:none}}
+/* CPI globe visual upgrade */
+.earth{background:radial-gradient(circle at 29% 24%,#a7e1ff 0,#438dbd 9%,#12466e 31%,#082743 58%,#020711 78%);box-shadow:inset -42px -18px 72px #000e,inset 13px 10px 36px #c3edff66,0 0 0 1px #9bd9ff88,0 0 35px #1685ed77,0 0 105px #1685ed3b;transform-style:preserve-3d}
+.earth:before{inset:-3%;background:repeating-linear-gradient(0deg,transparent 0 23px,#a6ddff24 24px 25px),repeating-linear-gradient(90deg,transparent 0 23px,#a6ddff1b 24px 25px);mask-image:radial-gradient(ellipse,#000 57%,transparent 72%);animation:globeGrid 28s linear infinite}
+.earth:after{background:radial-gradient(ellipse at 27% 22%,#d6f2ff44,transparent 32%),linear-gradient(108deg,transparent 32%,#020914d9 90%),radial-gradient(circle at 50% 50%,transparent 62%,#75caff55 70%,transparent 74%)}
+.continent{background:linear-gradient(135deg,#b4e8d0,#4e9e9b 48%,#1b526e);filter:drop-shadow(0 0 5px #7bd4ff99);opacity:.96}
+.c1{width:38%;height:31%;left:16%;top:19%;clip-path:polygon(9% 5%,34% 0,54% 13%,80% 8%,100% 35%,83% 53%,72% 68%,63% 100%,43% 83%,32% 62%,12% 57%,0 29%)}
+.c2{width:22%;height:39%;left:45%;top:47%;clip-path:polygon(16% 0,76% 8%,100% 32%,79% 55%,71% 78%,46% 100%,28% 77%,20% 51%,0 26%)}
+.c3{width:34%;height:22%;left:58%;top:19%;clip-path:polygon(0 28%,24% 0,59% 9%,100% 28%,88% 63%,62% 75%,49% 100%,23% 77%)}
+.scene{perspective:1200px}.scene .halo{border-color:#78c6ff35;box-shadow:0 0 100px #1685ed2b,inset 0 0 90px #1685ed1c}
+.scene .orbit{height:43%;border-width:1.5px;border-color:#9ad8ffb5;box-shadow:0 0 18px #238cff66,0 0 42px #238cff24}
+.scene .orbit.two{border-style:dashed;border-color:#7cc8ff70}
+.floatcard{background:linear-gradient(135deg,#173452c9,#071323c9);border-color:#a9d7ff55;box-shadow:0 18px 45px #0009,inset 0 1px #ffffff2b,0 0 25px #1685ed25}
+.coverageVisual .earth{box-shadow:inset -30px -12px 55px #000e,inset 10px 8px 28px #c3edff55,0 0 0 1px #9bd9ff88,0 0 28px #1685ed77,0 0 70px #1685ed3b}
+@keyframes globeGrid{from{background-position:0 0,0 0}to{background-position:0 48px,48px 0}}
+@media(prefers-reduced-motion:reduce){.earth:before{animation:none}}
 </style>
 </head>
 <body>
