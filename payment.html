@@ -46,26 +46,23 @@ header{position:sticky;top:0;z-index:5;background:#050914d9;backdrop-filter:blur
 <div class="status" id="paymentStatus" aria-live="polite"></div>
 <div id="proofArea" class="hidden">
 <h2 class="heading" style="margin-top:28px">04 / Submit payment proof</h2><p class="muted">Enter the transaction details and attach a screenshot or receipt. Your submission is a payment claim only; CPI must independently verify the transaction before marking it as paid.</p>
-<form action="https://formsubmit.co/centralprivateinvestigation0@gmail.com" method="POST" enctype="multipart/form-data" id="proofForm">
-<input type="hidden" name="_subject" value="CPI — New payment proof submission">
-<input type="hidden" name="_template" value="table">
-<input type="hidden" name="_captcha" value="true">
-<input type="hidden" name="Selected package (USD)" id="mailPrice">
-<input type="hidden" name="Service category" id="mailService">
-<input type="hidden" name="_replyto" id="mailReplyTo">
-<input type="hidden" name="Country" id="mailCountry">
-<input type="hidden" name="Brief enquiry summary" id="mailSummary">
-<input type="hidden" name="Order reference" id="mailOrderRef">
+<form method="POST" enctype="multipart/form-data" id="proofForm">
+<input type="hidden" name="plan" id="mailPrice">
+<input type="hidden" name="service" id="mailService">
+<input type="hidden" name="country" id="mailCountry">
+<input type="hidden" name="summary" id="mailSummary">
+<input type="hidden" name="orderRef" id="mailOrderRef">
+<div style="position:absolute;left:-10000px" aria-hidden="true"><label for="website">Leave this field empty</label><input id="website" name="website" tabindex="-1" autocomplete="off"></div>
 <div class="grid">
-<div class="field"><label for="proofName">Full name</label><input id="proofName" name="Customer name" required></div>
-<div class="field"><label for="proofEmail">Email address</label><input id="proofEmail" name="email" type="email" required></div>
-<div class="field full"><label for="txid">Transaction ID / Tx hash</label><input id="txid" name="Transaction ID" placeholder="Paste transaction hash" required></div>
-<div class="field full"><label for="paidAmount">Amount sent (USDT)</label><input id="paidAmount" name="Amount sent (USDT)" inputmode="decimal" placeholder="Enter amount sent" required></div>
+<div class="field"><label for="proofName">Full name</label><input id="proofName" name="customerName" required></div>
+<div class="field"><label for="proofEmail">Email address</label><input id="proofEmail" name="customerEmail" type="email" required></div>
+<div class="field full"><label for="txid">Transaction ID / Tx hash</label><input id="txid" name="txid" placeholder="Paste transaction hash" required></div>
+<div class="field full"><label for="paidAmount">Amount sent (USDT)</label><input id="paidAmount" name="paidAmount" inputmode="decimal" placeholder="Enter amount sent" required></div>
 <div class="field full"><label for="proofFile">Payment receipt attachment (PNG, JPG, or PDF; max 8 MB)</label><input id="proofFile" name="attachment" type="file" accept=".png,.jpg,.jpeg,.pdf,image/png,image/jpeg,application/pdf" required></div>
 <div class="field full"><label style="display:flex;gap:9px;align-items:flex-start"><input type="checkbox" required style="width:auto;margin-top:4px"> I confirm that the details I submitted are accurate and understand that uploading proof does not confirm payment or guarantee that an investigation will be accepted.</label></div>
 </div>
 <button class="btn" type="submit">Submit payment proof by email</button>
-<p class="muted" style="font-size:11px;margin:12px 0 0">All enquiries and payment records are sent by email only to the CPI inbox. Your selected receipt file is included as an email attachment. FormSubmit is the delivery service; the inbox owner must complete its one-time activation email before delivery can work. Do not upload identity documents or sensitive personal records at this stage.</p>
+<p class="muted" style="font-size:11px;margin:12px 0 0">All enquiries and payment records are sent by email only to the CPI inbox. Your selected receipt file is included as an email attachment. Do not upload identity documents or sensitive personal records at this stage.</p>
 <div class="status" id="formStatus" aria-live="polite"></div>
 </form>
 </div>
@@ -83,6 +80,6 @@ const requestedPlan=new URLSearchParams(location.search).get('plan');
 if(requestedPlan){const requested=plans.find(p=>p.dataset.price===requestedPlan);if(requested)requested.click();}
 plans.forEach(btn=>btn.addEventListener('click',()=>{plans.forEach(p=>p.classList.remove('selected'));btn.classList.add('selected');selected=btn.dataset.price;priceLabel.textContent='$'+Number(selected).toLocaleString('en-US',{minimumFractionDigits: selected.includes('.')?2:0,maximumFractionDigits:2});mailPrice.value=priceLabel.textContent;details.classList.remove('hidden');details.scrollIntoView({behavior:'smooth',block:'start'});}));
 document.getElementById('copyWallet').addEventListener('click',async()=>{try{await navigator.clipboard.writeText(document.getElementById('wallet').textContent.trim());document.getElementById('copyWallet').textContent='Address copied';}catch(e){document.getElementById('paymentStatus').textContent='Select and copy the wallet address above.'}});
-document.getElementById('continue').addEventListener('click',()=>{if(!selected){document.getElementById('paymentStatus').textContent='Please select a plan first.';return}if(!service.value){service.focus();document.getElementById('paymentStatus').textContent='Please choose the enquiry category first.';return}if(!document.getElementById('customerName').value.trim()||!document.getElementById('customerEmail').reportValidity()){document.getElementById('paymentStatus').textContent='Please enter your name and a valid email address.';document.getElementById('customerName').focus();return}mailService.value=service.value;document.getElementById('proofArea').classList.remove('hidden');document.getElementById('proofName').value=document.getElementById('customerName').value;document.getElementById('proofEmail').value=document.getElementById('customerEmail').value;document.getElementById('mailReplyTo').value=document.getElementById('customerEmail').value;document.getElementById('mailCountry').value=document.getElementById('customerCountry').value;document.getElementById('mailSummary').value=document.getElementById('customerSummary').value;document.getElementById('proofArea').scrollIntoView({behavior:'smooth',block:'start'});});
-document.getElementById('proofForm').addEventListener('submit',e=>{const f=document.getElementById('proofFile').files[0];if(!f){e.preventDefault();return}if(f.size>8*1024*1024){e.preventDefault();document.getElementById('formStatus').textContent='File is larger than 8 MB. Please choose a smaller file.';return}if(!mailService.value){e.preventDefault();document.getElementById('formStatus').textContent='Please complete the plan and service selection first.';return}document.getElementById('formStatus').textContent='Opening secure submission…';});
+document.getElementById('continue').addEventListener('click',()=>{if(!selected){document.getElementById('paymentStatus').textContent='Please select a plan first.';return}if(!service.value){service.focus();document.getElementById('paymentStatus').textContent='Please choose the enquiry category first.';return}if(!document.getElementById('customerName').value.trim()||!document.getElementById('customerEmail').reportValidity()){document.getElementById('paymentStatus').textContent='Please enter your name and a valid email address.';document.getElementById('customerName').focus();return}mailService.value=service.value;document.getElementById('proofArea').classList.remove('hidden');document.getElementById('proofName').value=document.getElementById('customerName').value;document.getElementById('proofEmail').value=document.getElementById('customerEmail').value;document.getElementById('mailCountry').value=document.getElementById('customerCountry').value;document.getElementById('mailSummary').value=document.getElementById('customerSummary').value;document.getElementById('proofArea').scrollIntoView({behavior:'smooth',block:'start'});});
+document.getElementById('proofForm').addEventListener('submit',async e=>{e.preventDefault();const form=e.currentTarget,button=form.querySelector('button[type=submit]'),file=document.getElementById('proofFile').files[0],status=document.getElementById('formStatus');if(!file){status.textContent='Please attach your payment receipt.';return}if(file.size>8*1024*1024){status.textContent='File is larger than 8 MB. Please choose a smaller file.';return}if(!mailService.value||!selected){status.textContent='Please complete the plan and service selection first.';return}mailPrice.value=selected;button.disabled=true;button.textContent='Sending securely…';status.textContent='Sending your details and receipt to CPI by email…';try{const response=await fetch('/api/submit-enquiry',{method:'POST',body:new FormData(form)});const result=await response.json().catch(()=>({}));if(!response.ok)throw new Error(result.error||'Email delivery failed.');status.textContent=result.message||'Submission emailed successfully.';form.reset();}catch(err){status.textContent=err.message||'Unable to send. Please try again.';}finally{button.disabled=false;button.textContent='Submit payment proof by email';}});
 </script></body></html>
