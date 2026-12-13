@@ -22,7 +22,7 @@ Static website deployed from the repository root on Vercel.
 - Send a small test transfer before publishing payment instructions.
 - Complete and publish an accurate privacy notice, including data controller, jurisdiction, retention, processors and privacy rights.
 - Confirm all services offered are lawful and appropriately authorized in each jurisdiction.
-- FormSubmit is a third-party processor. Review its current privacy and retention terms before collecting customer data.
+- Resend is the email delivery processor. Review its current privacy and retention terms before collecting customer data.
 
 ## Files
 - `index.html` — homepage with required plan selection
