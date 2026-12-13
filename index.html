@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#050914">
+<meta name="theme-color" content="#050914">\n<meta name="contact" content="centralprivateinvestigation0@gmail.com">
 <meta name="description" content="CENTRAL PRIVATE INVESTIGATION (CPI) — discreet, evidence-led investigative support for personal, financial and corporate enquiries.">
 <title>CENTRAL PRIVATE INVESTIGATION — The Truth. The Evidence. The Answers.</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -89,7 +89,7 @@
 </div></div></section>
 <section class="section"><div class="wrap"><div class="finalCta glass reveal"><div><div class="eyebrow">CENTRAL PRIVATE INVESTIGATION</div><h2>The truth starts with<br>the right questions.</h2><p class="muted" style="margin:0">Begin with a confidential enquiry and a clear assessment.</p></div><a class="button" href="#enquiry">SUBMIT A CASE ↗</a></div></div></section>
 </main>
-<footer class="footer"><div class="wrap"><div class="footTop"><a class="brand" href="#home"><span class="mark">CPI</span><span>CENTRAL <em>PRIVATE</em><br>INVESTIGATION</span></a><div class="footlinks"><a href="#about">About</a><a href="#services">Services</a><a href="#approach">How we work</a><a href="#global">International</a><a href="#enquiry">Submit a case</a><a href="privacy.html">Privacy notice</a></div></div><div class="footBottom"><span>© <span id="year"></span> CENTRAL PRIVATE INVESTIGATION (CPI).</span><span>Discretion · Integrity · Evidence</span><span>Services are subject to applicable laws and jurisdictional limits.</span></div></div></footer>
+<footer class="footer"><div class="wrap"><div class="footTop"><a class="brand" href="#home"><span class="mark">CPI</span><span>CENTRAL <em>PRIVATE</em><br>INVESTIGATION</span></a><div class="footlinks"><a href="#about">About</a><a href="#services">Services</a><a href="#approach">How we work</a><a href="#global">International</a><a href="#enquiry">Submit a case</a><a href="privacy.html">Privacy notice</a></div></div><div class="footBottom"><span>© <span id="year"></span> CENTRAL PRIVATE INVESTIGATION (CPI).</span><a href="mailto:centralprivateinvestigation0@gmail.com">centralprivateinvestigation0@gmail.com</a><span>Discretion · Integrity · Evidence</span><span>Services are subject to applicable laws and jurisdictional limits.</span></div></div></footer>
 <script>
 document.getElementById('year').textContent=new Date().getFullYear();
 const menuBtn=document.getElementById('menuBtn'),panel=document.getElementById('mobilePanel');
@@ -97,6 +97,6 @@ menuBtn.addEventListener('click',()=>{const open=panel.classList.toggle('open');
 panel.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>{panel.classList.remove('open');menuBtn.setAttribute('aria-expanded','false');menuBtn.textContent='MENU'}));
 const revealObserver=new IntersectionObserver(entries=>entries.forEach(entry=>{if(entry.isIntersecting){entry.target.classList.add('visible');revealObserver.unobserve(entry.target)}}),{threshold:.12});
 document.querySelectorAll('.reveal').forEach(el=>revealObserver.observe(el));
-document.getElementById('caseForm').addEventListener('submit',function(e){e.preventDefault();if(!this.reportValidity())return;const d=new FormData(this);const body=['CPI CASE ENQUIRY','', 'Full name: '+d.get('name'),'Contact: '+d.get('contact'),'Country: '+d.get('country'),'Preferred language: '+d.get('language'),'Preferred channel: '+d.get('channel'),'Category: '+d.get('category'),'Case description: '+d.get('details')].join('\n');document.getElementById('formStatus').textContent='Opening an email draft. Your information has not been transmitted or stored by this website.';window.location.href='mailto:?subject='+encodeURIComponent('Confidential CPI enquiry')+'&body='+encodeURIComponent(body)});
+document.getElementById('caseForm').addEventListener('submit',function(e){e.preventDefault();if(!this.reportValidity())return;const d=new FormData(this);const body=['CPI CASE ENQUIRY','', 'Full name: '+d.get('name'),'Contact: '+d.get('contact'),'Country: '+d.get('country'),'Preferred language: '+d.get('language'),'Preferred channel: '+d.get('channel'),'Category: '+d.get('category'),'Case description: '+d.get('details')].join('\n');document.getElementById('formStatus').textContent='Opening an email draft. Your information has not been transmitted or stored by this website.';window.location.href='mailto:centralprivateinvestigation0@gmail.com?subject='+encodeURIComponent('Confidential CPI enquiry')+'&body='+encodeURIComponent(body)});
 </script>
 </body></html>
