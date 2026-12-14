@@ -32,6 +32,19 @@
 @keyframes globeGrid{from{background-position:0 0,0 0}to{background-position:0 48px,48px 0}}
 @media(prefers-reduced-motion:reduce){.earth:before{animation:none}}
 .homePlans{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-top:28px}.homePlan{display:flex;flex-direction:column;gap:8px;min-height:145px;padding:20px;border:1px solid var(--line);border-radius:14px;background:linear-gradient(145deg,rgba(20,41,67,.78),rgba(9,21,37,.9));transition:transform .2s,border-color .2s,box-shadow .2s}.homePlan:hover{transform:translateY(-4px);border-color:#65b5ff;box-shadow:0 14px 35px #0005}.homePlan small{color:#8fcaff;font:700 10px Manrope;letter-spacing:.16em}.homePlan strong{font:800 28px Manrope;color:#f4f8ff}.homePlan span{font-size:11px;color:var(--muted)}.notice.glass{border:1px solid var(--line);border-left:2px solid var(--blue);background:#0e254044}@media(max-width:850px){.homePlans{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:420px){.homePlans{gap:9px}.homePlan{padding:14px;min-height:128px}.homePlan strong{font-size:23px}}
+
+/* Photorealistic 3D Earth enhancement */
+.earth{isolation:isolate;overflow:visible;background:transparent!important;box-shadow:none!important}
+.earth:before,.earth:after{pointer-events:none}
+.earth:before{display:none}
+.earth:after{z-index:3;border-radius:50%;background:radial-gradient(circle at 34% 27%,rgba(210,239,255,.14),transparent 38%),radial-gradient(circle at 50% 50%,transparent 61%,rgba(93,183,255,.22) 69%,transparent 75%),linear-gradient(108deg,transparent 42%,rgba(0,5,15,.58) 100%)}
+.earth .continent{display:none}
+.earth .earthCanvas{position:absolute;inset:0;width:100%;height:100%;display:block;border-radius:50%;z-index:1}
+.earth .pin{z-index:4}
+.earth.real3d{background:transparent}
+.earth.real3d:after{pointer-events:none}
+@media(prefers-reduced-motion:reduce){.earth.real3d{animation:none}}
+
 </style>
 <link rel="stylesheet" href="site.css">
 <script src="site.js" defer></script>
@@ -93,5 +106,113 @@
 <section class="section"><div class="wrap"><div class="finalCta glass reveal"><div><div class="eyebrow">CENTRAL PRIVATE INVESTIGATION</div><h2>The truth starts with<br>the right questions.</h2><p class="muted" style="margin:0">Begin with a confidential enquiry and a clear assessment.</p></div><a class="button" href="payment.html">SUBMIT A CASE ↗</a></div></div></section>
 </main>
 <footer class="footer"><div class="wrap"><div class="footTop"><a class="brand" href="#home"><span class="mark">CPI</span><span>CENTRAL <em>PRIVATE</em><br>INVESTIGATION</span></a><div class="footlinks"><a href="about.html">About</a><a href="services.html">Services</a><a href="approach.html">How we work</a><a href="international.html">International</a><a href="privacy.html">Privacy notice</a><a href="payment.html">Start an enquiry</a></div></div><div class="footBottom"><span>© <span id="year"></span> CENTRAL PRIVATE INVESTIGATION (CPI).</span><a href="mailto:centralprivateinvestigation0@gmail.com">centralprivateinvestigation0@gmail.com</a><span>Discretion · Integrity · Evidence</span><span>Services are subject to applicable laws and jurisdictional limits.</span></div></div></footer>
+
+
+<script type="module">
+import * as THREE from "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js";
+
+(() => {
+  const globes = document.querySelectorAll(".earth");
+  if (!globes.length) return;
+  const textureLoader = new THREE.TextureLoader();
+  textureLoader.setCrossOrigin("anonymous");
+  const textureURL = "https://threejs.org/examples/textures/planets/";
+  const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  globes.forEach((globe) => {
+    try {
+      const renderer = new THREE.WebGLRenderer({ alpha: true, antialias: true, powerPreference: "low-power" });
+      renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 1.7));
+      renderer.setSize(globe.clientWidth, globe.clientHeight, false);
+      renderer.outputColorSpace = THREE.SRGBColorSpace;
+      renderer.toneMapping = THREE.ACESFilmicToneMapping;
+      renderer.toneMappingExposure = 1.12;
+      renderer.domElement.className = "earthCanvas";
+      renderer.domElement.setAttribute("aria-hidden", "true");
+      globe.prepend(renderer.domElement);
+
+      const scene = new THREE.Scene();
+      const camera = new THREE.PerspectiveCamera(34, 1, 0.1, 100);
+      camera.position.z = 3.15;
+      scene.add(new THREE.AmbientLight(0x9dbbd8, 1.05));
+      const sun = new THREE.DirectionalLight(0xfff1d7, 2.5);
+      sun.position.set(-3, 2, 4);
+      scene.add(sun);
+      const fill = new THREE.DirectionalLight(0x3c91df, 0.55);
+      fill.position.set(3, -1, -2);
+      scene.add(fill);
+
+      const globeGroup = new THREE.Group();
+      scene.add(globeGroup);
+      const geometry = new THREE.SphereGeometry(1, 96, 96);
+      const earthMaterial = new THREE.MeshPhongMaterial({
+        color: 0xffffff,
+        shininess: 12,
+        specular: new THREE.Color(0x34516d)
+      });
+      const earthMesh = new THREE.Mesh(geometry, earthMaterial);
+      globeGroup.add(earthMesh);
+
+      const cloudMaterial = new THREE.MeshPhongMaterial({
+        color: 0xffffff, transparent: true, opacity: 0.22, depthWrite: false
+      });
+      const clouds = new THREE.Mesh(new THREE.SphereGeometry(1.008, 96, 96), cloudMaterial);
+      globeGroup.add(clouds);
+
+      const atmosphere = new THREE.Mesh(
+        new THREE.SphereGeometry(1.075, 72, 72),
+        new THREE.ShaderMaterial({
+          transparent: true, side: THREE.BackSide, blending: THREE.AdditiveBlending, depthWrite: false,
+          vertexShader: "varying vec3 vNormal; void main(){vNormal=normalize(normalMatrix*normal);gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.0);}",
+          fragmentShader: "varying vec3 vNormal; void main(){float rim=pow(0.72-dot(vNormal,vec3(0.0,0.0,1.0)),3.0);gl_FragColor=vec4(0.20,0.58,1.0,clamp(rim,0.0,0.52));}"
+        })
+      );
+      globeGroup.add(atmosphere);
+
+      const loadMap = (file, target, colorMap = false) => textureLoader.load(
+        textureURL + file,
+        (texture) => {
+          if (colorMap) texture.colorSpace = THREE.SRGBColorSpace;
+          target(texture);
+        },
+        undefined,
+        () => { /* retain the CSS globe if an external texture is unavailable */ }
+      );
+      loadMap("earth_atmos_2048.jpg", (map) => { earthMaterial.map = map; earthMaterial.needsUpdate = true; }, true);
+      loadMap("earth_normal_2048.jpg", (map) => { earthMaterial.normalMap = map; earthMaterial.normalScale.set(0.42, 0.42); earthMaterial.needsUpdate = true; });
+      loadMap("earth_specular_2048.jpg", (map) => { earthMaterial.specularMap = map; earthMaterial.needsUpdate = true; });
+      loadMap("earth_clouds_1024.png", (map) => { cloudMaterial.map = map; cloudMaterial.alphaMap = map; cloudMaterial.needsUpdate = true; }, true);
+
+      globe.classList.add("real3d");
+      const resize = () => {
+        const width = Math.max(1, globe.clientWidth);
+        const height = Math.max(1, globe.clientHeight);
+        renderer.setSize(width, height, false);
+        camera.aspect = width / height;
+        camera.updateProjectionMatrix();
+      };
+      const observer = new ResizeObserver(resize);
+      observer.observe(globe);
+      let frame = 0;
+      const render = () => {
+        if (!reducedMotion) {
+          globeGroup.rotation.y += 0.0017;
+          clouds.rotation.y += 0.00035;
+        }
+        renderer.render(scene, camera);
+        frame = requestAnimationFrame(render);
+      };
+      render();
+      window.addEventListener("pagehide", () => {
+        cancelAnimationFrame(frame);
+        observer.disconnect();
+        renderer.dispose();
+      }, { once: true });
+    } catch (error) {
+      console.warn("CPI 3D globe unavailable; using CSS fallback.", error);
+    }
+  });
+})();
+</script>
 
 </body></html>
