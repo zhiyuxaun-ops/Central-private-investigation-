@@ -77,13 +77,16 @@ module.exports = async (req, res) => {
     const name = clean(fields.customerName, 120);
     const email = clean(fields.customerEmail, 254);
     const category = clean(fields.service, 120);
-    const txHash = clean(fields.txid, 180);
+    const txHash = clean(fields.txid, 66);
     const amount = clean(fields.paidAmount, 40);
     const country = clean(fields.country, 100);
     const summary = clean(fields.summary, 1000);
     const orderRef = clean(fields.orderRef, 80);
     if (!ALLOWED_PLANS.has(plan) || !name || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email) || !category || !txHash || !amount) {
       return res.status(400).json({ error: "Please complete all required fields and select a valid plan." });
+    }
+    if (!/^0x[a-fA-F0-9]{64}$/.test(txHash)) {
+      return res.status(400).json({ error: "Enter a valid BNB Smart Chain transaction hash: 0x followed by 64 hexadecimal characters. Do not paste the receiving wallet address." });
     }
     if (!file || !file.content.length || file.content.length > MAX_FILE_BYTES || !ALLOWED_TYPES.has(file.type)) {
       return res.status(400).json({ error: "Attach a PNG, JPG or PDF receipt no larger than 8 MB." });
