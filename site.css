@@ -38,7 +38,8 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,te
   outline-offset:3px;
 }
 .wrap{width:min(1240px,calc(100% - 44px))}
-.top{top:12px}
+.top{position:fixed;left:0;right:0;z-index:20;top:12px;pointer-events:none}
+.top .nav{pointer-events:auto}
 .top .nav{
   position:relative;
   width:min(1280px,calc(100% - 28px));
