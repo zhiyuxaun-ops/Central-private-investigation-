@@ -12,21 +12,29 @@
 *{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 80% 5%,#1e6fc226,transparent 34%),linear-gradient(180deg,#050914,#081321 55%,#050914);color:var(--white);font:15px/1.65 'DM Sans',sans-serif}a{color:inherit;text-decoration:none}button,input,select{font:inherit}.wrap{width:min(1120px,calc(100% - 36px));margin:auto}
 header{position:sticky;top:0;z-index:5;background:#050914d9;backdrop-filter:blur(18px);border-bottom:1px solid var(--line)}nav{min-height:72px;display:flex;align-items:center;justify-content:space-between;gap:18px}.brand{font:800 12px Manrope;letter-spacing:.12em}.brand span{color:#83c5ff}.links{display:flex;gap:20px;font-size:12px;color:#c6d4e6}.btn{border:1px solid #65b5ff88;background:linear-gradient(120deg,#1685ed,#3da6ff);color:#fff;padding:12px 18px;border-radius:9px;font-weight:800;font-size:12px;cursor:pointer;display:inline-flex;justify-content:center;align-items:center;gap:8px}.btn.alt{background:#ffffff0a;border-color:var(--line)}.hero{padding:76px 0 35px;text-align:center}.eyebrow{font:700 10px Manrope;letter-spacing:.23em;color:#83c5ff;text-transform:uppercase}.hero h1{font:800 clamp(36px,6vw,62px)/1.05 Manrope;letter-spacing:-.055em;margin:16px 0}.hero p{color:var(--muted);max-width:690px;margin:0 auto}.section{padding:34px 0 75px}.heading{font:800 26px Manrope;margin:0 0 8px}.muted{color:var(--muted)}.plans{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:25px}.plan{background:linear-gradient(145deg,#142943aa,#091525);border:1px solid var(--line);border-radius:15px;padding:20px;text-align:left;cursor:pointer;transition:.2s;min-height:142px;color:var(--white)}.plan:hover,.plan.selected{border-color:#65b5ff;box-shadow:0 0 0 2px #238cff22,0 14px 35px #0005;transform:translateY(-2px)}.plan small{color:#8fcaff;font-size:10px;letter-spacing:.14em}.price{font:800 29px Manrope;margin:10px 0 4px}.plan p{font-size:11px;color:var(--muted);margin:0}.panel{background:linear-gradient(145deg,#14294399,#091525dd);border:1px solid var(--line);border-radius:17px;padding:25px;margin-top:24px;box-shadow:0 20px 60px #0003}.grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}.field{display:grid;gap:7px}.field.full{grid-column:1/-1}label{font-size:12px;color:#d5e2f2}select,input{width:100%;background:#030a14;border:1px solid var(--line);border-radius:8px;padding:12px;color:white;outline:none}input[type=file]{padding:10px}option{background:#0b1727}.summary{display:flex;justify-content:space-between;gap:15px;flex-wrap:wrap;border:1px solid var(--line);background:#030a1466;padding:15px;border-radius:10px;margin:18px 0}.summary strong{font:700 18px Manrope}.wallet{font:600 13px/1.6 ui-monospace,monospace;overflow-wrap:anywhere;color:#a9d8ff;background:#030a14;padding:14px;border:1px solid var(--line);border-radius:9px}.notice{border-left:2px solid var(--blue);padding:12px 15px;background:#0e254044;color:#b5c8df;font-size:12px;margin:15px 0}.hidden{display:none!important}.status{color:#a9d8ff;font-size:12px;margin-top:12px}.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:22px}.step{padding:15px;border-top:1px solid #65b5ff88;background:#ffffff05}.step b{display:block;font:700 12px Manrope}.step span{font-size:11px;color:var(--muted)}footer{border-top:1px solid var(--line);padding:28px 0;color:#8195af;font-size:11px}.foot{display:flex;justify-content:space-between;gap:15px;flex-wrap:wrap}
 @media(max-width:800px){.plans{grid-template-columns:repeat(2,1fr)}.links{gap:10px}.links a:nth-child(-n+3){display:none}}@media(max-width:520px){.wrap{width:calc(100% - 28px)}.plans{grid-template-columns:1fr 1fr;gap:9px}.plan{padding:14px;min-height:128px}.price{font-size:24px}.grid,.steps{grid-template-columns:1fr}.panel{padding:18px}.hero{padding-top:55px}nav{min-height:62px}}
-</style></head>
+</style><link rel="stylesheet" href="site.css">
+<script src="site.js" defer></script>
+</head>
 <body>
-<header><div class="wrap"><nav><a class="brand" href="index.html">CENTRAL <span>PRIVATE</span><br>INVESTIGATION</a><div class="links"><a href="index.html">Home</a><a href="about.html">About</a><a href="services.html">Services</a><a href="enquiries.html">Plans & Payment</a><a href="privacy.html">Privacy</a></div><a class="btn alt" href="payment.html">Start an enquiry</a></nav></div></header>
+<header class="top"><nav class="nav">
+<a class="brand" href="index.html"><span class="mark">CPI</span><span>CENTRAL <em>PRIVATE</em><br>INVESTIGATION</span></a>
+<div class="navlinks"><a href="index.html">Home</a><a href="about.html">About</a><a href="services.html">Services</a><a href="payment.html">Plans &amp; Payment</a><a href="privacy.html">Privacy</a></div>
+<a class="button" href="#plans">START AN ENQUIRY ↗</a>
+<button class="menu" id="menuBtn" aria-expanded="false" aria-label="Open navigation">MENU</button>
+<div class="mobilePanel" id="mobilePanel"><a href="index.html">Home</a><a href="about.html">About</a><a href="services.html">Services</a><a href="payment.html">Plans &amp; Payment</a><a href="privacy.html">Privacy</a><a href="#plans">Start an enquiry</a></div>
+</nav></header>
 <main>
-<section class="hero wrap"><div class="eyebrow">Client plans · Payment submission</div><h1>Choose your plan.<br><span style="color:#83c5ff">Take the next step.</span></h1><p>Choose the service category and package that best matches your enquiry. Review the payment details, then submit your transaction proof. A team member will review your submission and contact you about the next steps.</p></section>
-<section class="section wrap">
+<section class="hero wrap"><div class="eyebrow">Client plans · Payment submission</div><h1>Choose your plan.<br><span style="color:#83c5ff">Take the next step.</span></h1><p>Choose the service category and package that best matches your enquiry. Review the payment details, then submit your transaction proof. CPI reviews each submission. Any next-step communication is handled by email after payment and scope have been independently assessed.</p></section>
+<section class="section wrap" id="plans">
 <h2 class="heading">01 / Select a plan</h2><p class="muted">Select one package to continue. Prices are displayed in USD.</p>
 <div class="plans" id="plans">
-<button class="plan" data-price="99.90"><small>STARTER</small><div class="price">$99.90</div><p>Initial enquiry package</p></button>
-<button class="plan" data-price="100"><small>STANDARD</small><div class="price">$100</div><p>Standard enquiry package</p></button>
-<button class="plan" data-price="500"><small>ADVANCED</small><div class="price">$500</div><p>Expanded enquiry package</p></button>
-<button class="plan" data-price="1000"><small>PROFESSIONAL</small><div class="price">$1,000</div><p>Professional enquiry package</p></button>
-<button class="plan" data-price="2000"><small>PREMIUM</small><div class="price">$2,000</div><p>Premium enquiry package</p></button>
-<button class="plan" data-price="5000"><small>EXECUTIVE</small><div class="price">$5,000</div><p>Executive enquiry package</p></button>
-<button class="plan" data-price="10000"><small>PRIORITY</small><div class="price">$10,000</div><p>Priority enquiry package</p></button>
+<button type="button" class="plan" data-price="99.90"><small>STARTER</small><div class="price">$99.90</div><p>Initial enquiry package</p></button>
+<button type="button" class="plan" data-price="100"><small>STANDARD</small><div class="price">$100</div><p>Standard enquiry package</p></button>
+<button type="button" class="plan" data-price="500"><small>ADVANCED</small><div class="price">$500</div><p>Expanded enquiry package</p></button>
+<button type="button" class="plan" data-price="1000"><small>PROFESSIONAL</small><div class="price">$1,000</div><p>Professional enquiry package</p></button>
+<button type="button" class="plan" data-price="2000"><small>PREMIUM</small><div class="price">$2,000</div><p>Premium enquiry package</p></button>
+<button type="button" class="plan" data-price="5000"><small>EXECUTIVE</small><div class="price">$5,000</div><p>Executive enquiry package</p></button>
+<button type="button" class="plan" data-price="10000"><small>PRIORITY</small><div class="price">$10,000</div><p>Priority enquiry package</p></button>
 </div>
 <div class="panel hidden" id="details">
 <h2 class="heading">02 / What is the enquiry about?</h2><p class="muted">Choose the category that best describes your request.</p>
@@ -38,7 +46,7 @@ header{position:sticky;top:0;z-index:5;background:#050914d9;backdrop-filter:blur
 <div class="field full"><label for="customerSummary">Brief enquiry summary (optional)</label><input id="customerSummary" placeholder="A short, non-sensitive description of your enquiry"></div>
 </div>
 <div class="summary"><div><span class="muted">Selected package</span><br><strong id="selectedPrice">$—</strong></div><div><span class="muted">Payment method</span><br><strong>USDT · BNB Smart Chain</strong></div></div>
-<h2 class="heading">03 / Make your payment</h2><p class="muted">Send the exact agreed amount in USDT using BNB Smart Chain (BEP20) only.</p>
+<h2 class="heading">03 / Make your payment</h2><p class="muted">Send the exact agreed amount in USDT using BNB Smart Chain (BEP20) only. Double-check the token, network and destination before confirming a transfer.</p>
 <div class="wallet" id="wallet">0xCdFD0503b1424872E741F56c04cF852a6097e6DD</div>
 <button class="btn alt" type="button" id="copyWallet" style="margin-top:10px">Copy receiving address</button>
 <div class="notice"><b>Network warning:</b> Send USDT on BNB Smart Chain (BEP20) only. Do not send USDT over Ethereum, Tron, Solana or another network to this address for this payment instruction. Check the token and network in your sending wallet before confirming. Network fees may apply.</div>
@@ -56,7 +64,7 @@ header{position:sticky;top:0;z-index:5;background:#050914d9;backdrop-filter:blur
 <div class="grid">
 <div class="field"><label for="proofName">Full name</label><input id="proofName" name="customerName" required></div>
 <div class="field"><label for="proofEmail">Email address</label><input id="proofEmail" name="customerEmail" type="email" required></div>
-<div class="field full"><label for="txid">Transaction ID / Tx hash</label><input id="txid" name="txid" placeholder="Paste transaction hash" required></div>
+<div class="field full"><label for="txid">BNB Smart Chain transaction hash</label><input id="txid" name="txid" inputmode="text" autocomplete="off" pattern="0x[a-fA-F0-9]{64}" minlength="66" maxlength="66" title="Enter a BNB Smart Chain transaction hash: 0x followed by 64 hexadecimal characters." placeholder="0x + 64 hexadecimal characters" required><small class="fieldHint">Use the transaction hash shown in your sending wallet or on the <a href="https://bscscan.com/" target="_blank" rel="noopener noreferrer">BNB Smart Chain explorer</a>. Do not paste the CPI receiving wallet address. Format checking does not verify payment.</small></div>
 <div class="field full"><label for="paidAmount">Amount sent (USDT)</label><input id="paidAmount" name="paidAmount" inputmode="decimal" placeholder="Enter amount sent" required></div>
 <div class="field full"><label for="proofFile">Payment receipt attachment (PNG, JPG, or PDF; max 8 MB)</label><input id="proofFile" name="attachment" type="file" accept=".png,.jpg,.jpeg,.pdf,image/png,image/jpeg,application/pdf" required></div>
 <div class="field full"><label style="display:flex;gap:9px;align-items:flex-start"><input type="checkbox" required style="width:auto;margin-top:4px"> I confirm that the details I submitted are accurate and understand that uploading proof does not confirm payment or guarantee that an investigation will be accepted.</label></div>
