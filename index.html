@@ -34,14 +34,14 @@
 .homePlans{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-top:28px}.homePlan{display:flex;flex-direction:column;gap:8px;min-height:145px;padding:20px;border:1px solid var(--line);border-radius:14px;background:linear-gradient(145deg,rgba(20,41,67,.78),rgba(9,21,37,.9));transition:transform .2s,border-color .2s,box-shadow .2s}.homePlan:hover{transform:translateY(-4px);border-color:#65b5ff;box-shadow:0 14px 35px #0005}.homePlan small{color:#8fcaff;font:700 10px Manrope;letter-spacing:.16em}.homePlan strong{font:800 28px Manrope;color:#f4f8ff}.homePlan span{font-size:11px;color:var(--muted)}.notice.glass{border:1px solid var(--line);border-left:2px solid var(--blue);background:#0e254044}@media(max-width:850px){.homePlans{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:420px){.homePlans{gap:9px}.homePlan{padding:14px;min-height:128px}.homePlan strong{font-size:23px}}
 
 /* Photorealistic 3D Earth enhancement */
-.earth{isolation:isolate;overflow:visible;background:transparent!important;box-shadow:none!important}
+.earth{isolation:isolate;overflow:visible}
 .earth:before,.earth:after{pointer-events:none}
-.earth:before{display:none}
+.earth.real3d:before{display:none}
 .earth:after{z-index:3;border-radius:50%;background:radial-gradient(circle at 34% 27%,rgba(210,239,255,.14),transparent 38%),radial-gradient(circle at 50% 50%,transparent 61%,rgba(93,183,255,.22) 69%,transparent 75%),linear-gradient(108deg,transparent 42%,rgba(0,5,15,.58) 100%)}
-.earth .continent{display:none}
+.earth.real3d .continent{display:none}
 .earth .earthCanvas{position:absolute;inset:0;width:100%;height:100%;display:block;border-radius:50%;z-index:1}
 .earth .pin{z-index:4}
-.earth.real3d{background:transparent}
+.earth.real3d{background:transparent!important;box-shadow:none!important}
 .earth.real3d:after{pointer-events:none}
 @media(prefers-reduced-motion:reduce){.earth.real3d{animation:none}}
 
@@ -176,9 +176,9 @@ import * as THREE from "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.m
           target(texture);
         },
         undefined,
-        () => { /* retain the CSS globe if an external texture is unavailable */ }
+        () => { renderer.domElement.style.display = "none"; /* retain the CSS globe if an external texture is unavailable */ }
       );
-      loadMap("earth_atmos_2048.jpg", (map) => { earthMaterial.map = map; earthMaterial.needsUpdate = true; }, true);
+      loadMap("earth_atmos_2048.jpg", (map) => { earthMaterial.map = map; earthMaterial.needsUpdate = true; globe.classList.add("real3d"); }, true);
       loadMap("earth_normal_2048.jpg", (map) => { earthMaterial.normalMap = map; earthMaterial.normalScale.set(0.42, 0.42); earthMaterial.needsUpdate = true; });
       loadMap("earth_specular_2048.jpg", (map) => { earthMaterial.specularMap = map; earthMaterial.needsUpdate = true; });
       loadMap("earth_clouds_1024.png", (map) => { cloudMaterial.map = map; cloudMaterial.alphaMap = map; cloudMaterial.needsUpdate = true; }, true);
