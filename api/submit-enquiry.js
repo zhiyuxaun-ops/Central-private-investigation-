@@ -104,7 +104,7 @@ module.exports = async (req, res) => {
       method: "POST",
       headers: { Authorization: "Bearer " + apiKey, "Content-Type": "application/json" },
       body: JSON.stringify({
-        from: "CPI Website <onboarding@resend.dev>",
+        from: process.env.CPI_FROM_EMAIL || "CPI Website <onboarding@resend.dev>",
         to: [RECIPIENT],
         reply_to: email,
         subject: "CPI — Payment proof submission " + (orderRef || ""),
