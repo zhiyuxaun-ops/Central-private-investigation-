@@ -34,6 +34,7 @@ The API currently falls back to Resend's test sender `onboarding@resend.dev` whe
 ## Files
 - `index.html` — homepage with required plan selection
 - `payment.html` — package selection, payment instructions and proof upload
-- `api/submit-enquiry.js` — server-side email delivery and receipt attachment
+- `api/submit-enquiry.js` — server-side email delivery, receipt attachment and transaction-hash format validation
+- `site.css` and `site.js` — shared responsive styling, accessible navigation and page behavior
 - `enquiries.html` — redirects to the required plan/payment flow
-- `privacy.html` — privacy notice requiring business/legal details before launch
+- `privacy.html` — interim privacy notice; business identity, jurisdiction and retention details still need to be completed before unrestricted public intake
