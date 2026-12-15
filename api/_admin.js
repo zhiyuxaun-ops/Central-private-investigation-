@@ -1,0 +1,8 @@
+const crypto=require("crypto");
+const ID=process.env.CPI_EDGE_CONFIG_ID,TOKEN=process.env.CPI_EDGE_CONFIG_TOKEN;
+async function readItem(key){const r=await fetch("https://api.vercel.com/v1/edge-config/"+ID+"/item/"+encodeURIComponent(key),{headers:{Authorization:"Bearer "+TOKEN}});if(r.status===404)return null;if(!r.ok)throw new Error("Settings store read failed");const j=await r.json();return j.value??null}
+async function writeItems(items){const r=await fetch("https://api.vercel.com/v1/edge-config/"+ID+"/items",{method:"PATCH",headers:{Authorization:"Bearer "+TOKEN,"Content-Type":"application/json"},body:JSON.stringify({items:Object.entries(items).map(([key,value])=>({operation:"upsert",key,value}))})});if(!r.ok)throw new Error("Settings store update failed");return r.json()}
+function sign(payload){const body=Buffer.from(JSON.stringify(payload)).toString("base64url");const sig=crypto.createHmac("sha256",process.env.CPI_SESSION_SECRET).update(body).digest("base64url");return body+"."+sig}
+function verify(req){const raw=(req.headers.cookie||"").split(";").map(x=>x.trim()).find(x=>x.startsWith("cpi_admin="))?.slice(10);if(!raw)return false;const [body,sig]=raw.split(".");if(!body||!sig)return false;const expected=crypto.createHmac("sha256",process.env.CPI_SESSION_SECRET).update(body).digest();let actual;try{actual=Buffer.from(sig,"base64url")}catch{return false}if(actual.length!==expected.length||!crypto.timingSafeEqual(actual,expected))return false;try{const p=JSON.parse(Buffer.from(body,"base64url").toString());return p.exp>Date.now()}catch{return false}}
+function cookie(value,maxAge=28800){return "cpi_admin="+value+"; Path=/; HttpOnly; Secure; SameSite=Strict; Max-Age="+maxAge}
+module.exports={readItem,writeItems,sign,verify,cookie};
