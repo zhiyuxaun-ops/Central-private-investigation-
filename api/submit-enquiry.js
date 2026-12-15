@@ -76,7 +76,7 @@ module.exports = async (req, res) => {
     const plan = clean(fields.plan, 20);
     const name = clean(fields.customerName, 120);
     const email = clean(fields.customerEmail, 254);
-    const category = clean(fields.service, 120);
+    const category = clean(fields.service, 120);\n    const paymentMethod = clean(fields.paymentMethod, 120);
     const txHash = clean(fields.txid, 66);
     const amount = clean(fields.paidAmount, 40);
     const country = clean(fields.country, 100);
@@ -98,7 +98,7 @@ module.exports = async (req, res) => {
     const rows = [
       ["Order reference", orderRef], ["Selected plan (USD)", "$" + Number(plan).toLocaleString("en-US")],
       ["Customer name", name], ["Customer email", email], ["Country", country],
-      ["Service category", category], ["Transaction hash / ID", txHash],
+      ["Service category", category], ["Payment method", paymentMethod], ["Transaction hash / ID", txHash],
       ["Amount claimed paid (USDT)", amount], ["Brief enquiry summary", summary],
       ["Receipt filename", file.filename], ["Verification status", "UNVERIFIED — independently verify on-chain before confirming payment."]
     ];
